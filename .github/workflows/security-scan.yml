@@ -1,0 +1,148 @@
+name: Security Scan and Code Quality
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  security-scan:
+    runs-on: windows-latest
+    name: Security Analysis
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Run PowerShell Script Analyzer
+      shell: powershell
+      run: |
+        Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser
+        $results = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error,Warning
+        if ($results) {
+          Write-Output "Script analysis issues found:"
+          $results | Format-Table -AutoSize
+          exit 1
+        } else {
+          Write-Output "✅ No critical script analysis issues found"
+        }
+    
+    - name: Security Content Scan
+      shell: powershell
+      run: |
+        # Check for potential security issues in scripts
+        $securityPatterns = @(
+          "Invoke-Expression",
+          "IEX\s",
+          "DownloadString",
+          "DownloadFile",
+          "Net.WebClient",
+          "Start-Process.*-WindowStyle\s+Hidden",
+          "powershell.*-EncodedCommand",
+          "cmd.*\/c"
+        )
+        
+        $violations = @()
+        Get-ChildItem -Path . -Filter "*.ps1" -Recurse | ForEach-Object {
+          $content = Get-Content $_.FullName -Raw
+          foreach ($pattern in $securityPatterns) {
+            if ($content -match $pattern) {
+              $violations += "⚠️ Potential security concern in $($_.Name): $pattern"
+            }
+          }
+        }
+        
+        if ($violations) {
+          $violations | ForEach-Object { Write-Output $_ }
+          Write-Output "`nNote: These may be false positives. Review manually for actual security issues."
+        } else {
+          Write-Output "✅ No obvious security patterns detected"
+        }
+    
+    - name: Check Legal Warnings
+      shell: powershell
+      run: |
+        # Ensure all method scripts contain legal warnings
+        $methodFiles = Get-ChildItem -Path . -Filter "Method *.ps1"
+        $missingWarnings = @()
+        
+        foreach ($file in $methodFiles) {
+          $content = Get-Content $file.FullName -Raw
+          if ($content -notmatch "LEGAL WARNING|legal warning") {
+            $missingWarnings += $file.Name
+          }
+        }
+        
+        if ($missingWarnings) {
+          Write-Output "❌ Missing legal warnings in: $($missingWarnings -join ', ')"
+          exit 1
+        } else {
+          Write-Output "✅ All method scripts contain legal warnings"
+        }
+    
+    - name: Test Framework Validation
+      shell: powershell
+      run: |
+        # Run basic validation tests
+        if (Test-Path "Test-All-Methods.ps1") {
+          Write-Output "✅ Test framework available"
+          # Note: Actual tests would require Excel and may be too heavy for CI
+        } else {
+          Write-Output "❌ Test framework missing"
+          exit 1
+        }
+
+  code-quality:
+    runs-on: windows-latest
+    name: Code Quality Check
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Documentation Check
+      shell: powershell
+      run: |
+        $requiredFiles = @(
+          "README.md",
+          "LEGAL_WARNING.md", 
+          "QUICK_START.md",
+          "Common-Functions.ps1",
+          "Config.psd1"
+        )
+        
+        $missing = @()
+        foreach ($file in $requiredFiles) {
+          if (!(Test-Path $file)) {
+            $missing += $file
+          }
+        }
+        
+        if ($missing) {
+          Write-Output "❌ Missing required files: $($missing -join ', ')"
+          exit 1
+        } else {
+          Write-Output "✅ All required documentation files present"
+        }
+    
+    - name: Function Dependencies
+      shell: powershell
+      run: |
+        # Check if method scripts properly import common functions
+        $methodFiles = Get-ChildItem -Path . -Filter "Method *.ps1"
+        $missingImports = @()
+        
+        foreach ($file in $methodFiles) {
+          $content = Get-Content $file.FullName -Raw
+          if ($content -notmatch "Common-Functions\.ps1") {
+            $missingImports += $file.Name
+          }
+        }
+        
+        if ($missingImports) {
+          Write-Output "⚠️  Missing common functions import: $($missingImports -join ', ')"
+          # Warning only, not blocking
+        } else {
+          Write-Output "✅ All method scripts import common functions"
+        }

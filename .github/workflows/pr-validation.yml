@@ -1,0 +1,151 @@
+name: Pull Request Validation
+
+on:
+  pull_request:
+    branches: [ main ]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+jobs:
+  pr-checks:
+    if: github.event.pull_request.draft == false
+    runs-on: windows-latest
+    name: PR Validation
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        
+    - name: PR Title Check
+      shell: powershell
+      run: |
+        $title = "${{ github.event.pull_request.title }}"
+        $validPrefixes = @("feat:", "fix:", "docs:", "refactor:", "test:", "security:", "perf:")
+        
+        $isValid = $false
+        foreach ($prefix in $validPrefixes) {
+          if ($title.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
+            $isValid = $true
+            break
+          }
+        }
+        
+        if (-not $isValid) {
+          Write-Output "❌ PR title must start with one of: $($validPrefixes -join ', ')"
+          Write-Output "Current title: $title"
+          exit 1
+        } else {
+          Write-Output "✅ PR title format is valid"
+        }
+    
+    - name: Security Review Required
+      shell: powershell
+      run: |
+        # Check if changes affect security-sensitive files
+        $securityFiles = @(
+          "*Method*.ps1",
+          "Common-Functions.ps1", 
+          "LEGAL_WARNING.md",
+          "Config.psd1"
+        )
+        
+        $changedFiles = git diff --name-only origin/main..HEAD
+        $securityChanged = $false
+        
+        foreach ($pattern in $securityFiles) {
+          $matches = $changedFiles | Where-Object { $_ -like $pattern }
+          if ($matches) {
+            $securityChanged = $true
+            Write-Output "🔒 Security-sensitive file changed: $matches"
+          }
+        }
+        
+        if ($securityChanged) {
+          Write-Output "⚠️  This PR modifies security-sensitive files and requires additional review."
+          Write-Output "Ensure legal warnings and security measures are maintained."
+        }
+    
+    - name: Test Coverage Check
+      shell: powershell
+      run: |
+        # Verify test files exist for new methods
+        $newMethods = git diff --name-only origin/main..HEAD | Where-Object { $_ -like "Method*.ps1" }
+        
+        if ($newMethods) {
+          Write-Output "📝 New or modified methods detected: $($newMethods -join ', ')"
+          Write-Output "Ensure Test-All-Methods.ps1 includes appropriate test cases."
+          
+          # Check if test file was also updated
+          $testUpdated = git diff --name-only origin/main..HEAD | Where-Object { $_ -eq "Test-All-Methods.ps1" }
+          if (-not $testUpdated) {
+            Write-Output "⚠️  Consider updating Test-All-Methods.ps1 to cover new changes."
+          }
+        }
+    
+    - name: Breaking Changes Check
+      shell: powershell
+      run: |
+        # Check for breaking changes in public interfaces
+        $breakingPatterns = @(
+          "param\(",
+          "function.*{",
+          "Write-Output",
+          "exit"
+        )
+        
+        $potentialBreaking = @()
+        $changedFiles = git diff --name-only origin/main..HEAD | Where-Object { $_ -like "*.ps1" }
+        
+        foreach ($file in $changedFiles) {
+          $diff = git diff origin/main..HEAD -- $file
+          foreach ($pattern in $breakingPatterns) {
+            if ($diff -match "^-.*$pattern") {
+              $potentialBreaking += "$file - removed/modified: $pattern"
+            }
+          }
+        }
+        
+        if ($potentialBreaking) {
+          Write-Output "⚠️  Potential breaking changes detected:"
+          $potentialBreaking | ForEach-Object { Write-Output "   $_" }
+          Write-Output "Please verify backward compatibility or update version accordingly."
+        }
+
+  size-check:
+    runs-on: windows-latest
+    name: PR Size Check
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        
+    - name: Check PR Size
+      shell: powershell
+      run: |
+        $changes = git diff --shortstat origin/main..HEAD
+        Write-Output "PR Change Summary: $changes"
+        
+        # Extract numbers from git diff
+        $insertions = 0
+        $deletions = 0
+        
+        if ($changes -match "(\d+) insertion") {
+          $insertions = [int]$matches[1]
+        }
+        if ($changes -match "(\d+) deletion") {
+          $deletions = [int]$matches[1]
+        }
+        
+        $totalChanges = $insertions + $deletions
+        Write-Output "Total changes: $totalChanges lines"
+        
+        if ($totalChanges -gt 1000) {
+          Write-Output "⚠️  Large PR detected ($totalChanges lines). Consider breaking into smaller PRs."
+        } elseif ($totalChanges -gt 500) {
+          Write-Output "📏 Medium-sized PR ($totalChanges lines). Ensure thorough testing."
+        } else {
+          Write-Output "✅ Reasonable PR size ($totalChanges lines)."
+        }

@@ -1,0 +1,18 @@
+# Code owners for Excel Password Cracking Toolkit
+# These users will be automatically requested for review when PRs are opened
+
+# Global ownership - all files require review
+* @Administrator
+
+# Security-sensitive files require additional review  
+LEGAL_WARNING.md @Administrator
+Method*.ps1 @Administrator
+Common-Functions.ps1 @Administrator
+Performance-Optimization.ps1 @Administrator
+
+# Configuration and workflow files
+Config.psd1 @Administrator
+.github/ @Administrator
+
+# Documentation
+*.md @Administrator
