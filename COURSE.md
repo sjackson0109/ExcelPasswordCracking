@@ -12,7 +12,7 @@ Welcome to the **Excel Password Cracking Course**! This comprehensive guide will
 **What You'll Learn:**
 - Different types of Excel password protection
 - Manual and automated cracking techniques
-- Performance optimization with multi-threading and GPU acceleration
+- Performance optimisation with multi-threading and GPU acceleration
 - Ethical considerations and legal implications
 
 **Course Structure:**
@@ -55,7 +55,7 @@ Excel supports several levels of password protection:
 
 ### 1.3 Ethical and Legal Considerations
 
-⚠️ **Important:** Only crack passwords on files you own or have explicit permission to access. Unauthorized password cracking may violate laws and terms of service.
+⚠️ **Important:** Only crack passwords on files you own or have explicit permission to access. Unauthorised password cracking may violate laws and terms of service.
 
 ### 1.4 Tools and Requirements
 
@@ -237,7 +237,7 @@ Hashcat is a GPU-accelerated password cracker supporting thousands of hash types
 ### 5.8 Demo
 
 /Image: /images/method2_hashcat_gpu.png
-*Figure 4: Hashcat utilizing GPU for cracking*
+*Figure 4: Hashcat utilising GPU for cracking*
 
 ---
 

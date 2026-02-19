@@ -2,7 +2,7 @@
 # Uses office2john.py to extract the hash and Hashcat to crack it
 # Requires Python and Hashcat, but can handle strong encryption if the password is in the wordlist or can be brute-forced
 #
-# ⚠️ LEGAL WARNING: Only use on files you own or have explicit authorization to test
+# ⚠️ LEGAL WARNING: Only use on files you own or have explicit authorisation to test
 # See LEGAL_WARNING.md for complete terms and conditions
 #
 # Author: Simon Jackson
@@ -27,7 +27,7 @@ try {
     exit 1
 }
 
-Write-Progress "Initializing GPU-accelerated cracking"
+Write-Progress "Initialising GPU-accelerated cracking"
 Test-GPUAvailability | Out-Null
 
 # Check if Python is installed

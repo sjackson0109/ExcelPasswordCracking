@@ -1,5 +1,5 @@
 # Configuration file for Excel Password Cracking Toolkit
-# Customize settings without modifying the main scripts
+# Customise settings without modifying the main scripts
 # Author: Simon Jackson
 
 @{
@@ -97,7 +97,7 @@
         PriorityOrder = @("Length", "CommonWords", "DatePatterns", "Complexity")
     }
     
-    # Performance Optimization
+    # Performance Optimisation
     Performance = @{
         EnableCaching = $true
         CacheMaxSize = 50000

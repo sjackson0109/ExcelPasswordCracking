@@ -3,7 +3,7 @@ name: Pull Request Validation
 on:
   pull_request:
     branches: [ main ]
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronise, reopened, ready_for_review]
 
 jobs:
   pr-checks:

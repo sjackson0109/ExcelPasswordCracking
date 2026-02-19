@@ -52,7 +52,7 @@ Any special deployment considerations:
 Add screenshots showing the changes in action.
 
 ## ⚖️ Legal Compliance
-- [ ] I have authorization to make these changes
+- [ ] I have authorisation to make these changes
 - [ ] Changes maintain legal compliance
 - [ ] No copyright violations introduced
 - [ ] Appropriate disclaimers maintained

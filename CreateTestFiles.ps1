@@ -38,7 +38,7 @@ $workbookTest = $excelApp.Workbooks.Add()
 $vbProjTest = $workbookTest.VBProject
 if ($vbProjTest -eq $null) {
     Write-Warning "VBA project access is not enabled. Test5_VBAProtection.xlsm will be skipped."
-    Write-Warning "To enable: Excel > File > Options > Trust Center > Trust Center Settings > Macro Settings > Trust access to the VBA project object model"
+    Write-Warning "To enable: Excel > File > Options > Trust Centre > Trust Centre Settings > Macro Settings > Trust access to the VBA project object model"
 }
 $workbookTest.Close($false)
 

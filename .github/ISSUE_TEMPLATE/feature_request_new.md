@@ -28,7 +28,7 @@ A clear and concise description of any alternative solutions or features you've 
 Any thoughts on how this might be implemented:
 - [ ] New PowerShell method
 - [ ] Enhancement to existing method
-- [ ] Performance optimization
+- [ ] Performance optimisation
 - [ ] Security improvement
 - [ ] Documentation/usability improvement
 

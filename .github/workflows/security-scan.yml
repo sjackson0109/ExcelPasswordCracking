@@ -15,7 +15,7 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
       
-    - name: Run PowerShell Script Analyzer
+    - name: Run PowerShell Script Analyser
       shell: powershell
       run: |
         Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser

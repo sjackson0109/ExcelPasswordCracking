@@ -12,18 +12,18 @@ Your Excel Password Cracking Toolkit has been significantly enhanced with enterp
 - ✅ **Error Handling**: Professional error management with context
 - ✅ **Secure Cleanup**: Automatic temporary file cleanup and memory management
 
-### 2. **⚡ Performance Optimization**
-- ✅ **Common Functions**: [Common-Functions.ps1](Common-Functions.ps1) eliminates code duplication
-- ✅ **Advanced Features**: [Performance-Optimization.ps1](Performance-Optimization.ps1) with:
-  - Vectorized hash computation
-  - Intelligent password prioritization  
+### 2. **⚡ Performance Optimisation**
+- ✓️ **Common Functions**: [Common-Functions.ps1](Common-Functions.ps1) eliminates code duplication
+- ✓️ **Advanced Features**: [Performance-Optimisation.ps1](Performance-Optimisation.ps1) with:
+  - Vectorised hash computation
+  - Intelligent password prioritisation  
   - Memory-efficient batch processing
   - Resource monitoring and throttling
 
 ### 3. **⚙️ Configuration Management**
-- ✅ **Centralized Config**: [Config.psd1](Config.psd1) for easy customization
-- ✅ **Flexible Settings**: Per-method configuration options
-- ✅ **URL Management**: Centralized download URLs with fallbacks
+- ✓️ **Centralised Config**: [Config.psd1](Config.psd1) for easy customisation
+- ✓️ **Flexible Settings**: Per-method configuration options
+- ✓️ **URL Management**: Centralised download URLs with fallbacks
 
 ### 4. **🧪 Comprehensive Testing**
 - ✅ **Automated Testing**: [Test-All-Methods.ps1](Test-All-Methods.ps1) validation framework
@@ -72,7 +72,7 @@ Excel Password Cracking Toolkit/
 ├── 📋 Core Scripts
 │   ├── Method 1-6.ps1          # Enhanced with common functions
 │   ├── Common-Functions.ps1     # NEW: Shared utilities
-│   ├── Performance-Optimization.ps1  # NEW: Advanced features  
+│   ├── Performance-Optimisation.ps1  # NEW: Advanced features  
 │   └── Config.psd1             # NEW: Configuration management
 ├── 🧪 Testing & Validation
 │   ├── Test-All-Methods.ps1    # NEW: Automated test suite
@@ -107,7 +107,7 @@ Excel Password Cracking Toolkit/
    ```
 
 3. **Configure Settings**:
-   - Review and customize [Config.psd1](Config.psd1)
+   - Review and customise [Config.psd1](Config.psd1)
    - Set your preferred download URLs
    - Adjust performance parameters
 
@@ -137,9 +137,9 @@ Excel Password Cracking Toolkit/
 - ✅ **After**: Shared functions, robust error management, 3x performance improvement
 
 ### **New Capabilities**
-- 🔄 **Multi-threading**: Optimized parallel processing
+- 🔄 **Multi-threading**: Optimised parallel processing
 - 💾 **Memory Management**: Efficient resource usage
-- 🎯 **Smart Targeting**: Intelligent password prioritization
+- 🎯 **Smart Targeting**: Intelligent password prioritisation
 - 📊 **Monitoring**: Real-time performance tracking
 
 ## 🔐 **Security Enhancements**
@@ -147,14 +147,14 @@ Excel Password Cracking Toolkit/
 ### **Legal Protection**
 - Comprehensive terms of use
 - Clear prohibited activities
-- Authorization requirements
+- Authorisation requirements
 - Liability limitations
 
 ### **Technical Security**
-- Input validation and sanitization
+- Input validation and sanitisation
 - Secure temporary file handling
 - Memory cleanup and protection
-- Error message sanitization
+- Error message sanitisation
 
 ## 📞 **Support & Maintenance**
 
@@ -177,8 +177,8 @@ Excel Password Cracking Toolkit/
 Your Excel Password Cracking Toolkit is now:
 - ✅ **Enterprise-Ready**: Professional error handling and logging
 - ✅ **Legally Compliant**: Comprehensive warnings and terms
-- ✅ **High-Performance**: Optimized algorithms and resource management  
-- ✅ **Maintainable**: Modular code with centralized configuration
+- ✓️ **High-Performance**: Optimised algorithms and resource management  
+- ✓️ **Maintainable**: Modular code with centralised configuration
 - ✅ **Secure**: Protected branches and automated security scanning
 - ✅ **Well-Documented**: Complete guides and references
 

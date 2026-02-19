@@ -33,7 +33,7 @@ We only support the latest version due to the security-sensitive nature of this 
 
 ### Code Security
 - All scripts undergo security review
-- PowerShell Script Analyzer validation
+- PowerShell Script Analyser validation
 - No hardcoded credentials or sensitive data
 - Secure temporary file handling
 - Input validation for all user inputs
@@ -54,12 +54,12 @@ We only support the latest version due to the security-sensitive nature of this 
 
 This tool is designed for:
 - ✅ Legal password recovery (own files)
-- ✅ Authorized security testing
-- ✅ Educational purposes
-- ✅ Research with proper permissions
+- ✓️ Authorised security testing
+- ✓️ Educational purposes
+- ✓️ Research with proper permissions
 
 **Prohibited uses:**
-- ❌ Unauthorized access to files
+- ❌ Unauthorised access to files
 - ❌ Breaking encryption without permission
 - ❌ Any illegal activities
 - ❌ Violating terms of service
@@ -91,7 +91,7 @@ Before submitting code:
 
 ### Production Use
 1. Test thoroughly in isolated environment
-2. Ensure legal authorization documentation
+2. Ensure legal authorisation documentation
 3. Configure appropriate logging
 4. Implement access controls
 5. Regular security updates

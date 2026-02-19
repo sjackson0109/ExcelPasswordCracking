@@ -1,5 +1,5 @@
-# Performance Optimization Module
-# Advanced techniques for Excel password cracking optimization
+# Performance Optimisation Module
+# Advanced techniques for Excel password cracking optimisation
 # Author: Simon Jackson
 
 # Memory-efficient password generator
@@ -19,8 +19,8 @@ function New-PasswordGenerator {
     }
 }
 
-# High-performance hash computation using vectorization
-function Invoke-VectorizedHashComputation {
+# High-performance hash computation using vectorisation
+function Invoke-VectorisedHashComputation {
     param(
         [string[]]$Passwords,
         [string]$Salt,
@@ -33,7 +33,7 @@ function Invoke-VectorizedHashComputation {
         $salt = $using:Salt
         $iterations = $using:Iterations
         
-        # Optimized SHA-1 computation
+        # Optimised SHA-1 computation
         $sha1 = [System.Security.Cryptography.SHA1]::Create()
         $saltBytes = [System.Text.Encoding]::Unicode.GetBytes($salt)
         $passwordBytes = [System.Text.Encoding]::Unicode.GetBytes($password)
@@ -93,7 +93,7 @@ function Get-PasswordPriority {
     return $score
 }
 
-# Optimized batch processing
+# Optimised batch processing
 function Invoke-BatchPasswordTest {
     param(
         [scriptblock]$TestFunction,

@@ -143,13 +143,13 @@ This creates test files in the `TestFiles` directory with known passwords:
 
 **VBA Access Requirement**: To create and test VBA-protected files (Method 6), enable VBA project access in Excel:
 1. Open Excel
-2. File > Options > Trust Center > Trust Center Settings
+2. File > Options > Trust Centre > Trust Centre Settings
 3. Macro Settings > Check "Trust access to the VBA project object model"
 4. Restart Excel and re-run `CreateTestFiles.ps1`
 
 ## Security Disclaimer
 
-These tools are for educational and legitimate (authorised) purposes only, such as recovering your own forgotten passwords from your own spreadsheets. Unauthorizsd password cracking may violate laws and terms of service. Use responsibly. I accept no accountability for your actions using this free collection of password cracking methods.
+These tools are for educational and legitimate (authorised) purposes only, such as recovering your own forgotten passwords from your own spreadsheets. Unauthorised password cracking may violate laws and terms of service. Use responsibly. I accept no accountability for your actions using this free collection of password cracking methods.
 
 ## Author
 

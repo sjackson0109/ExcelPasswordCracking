@@ -2,7 +2,7 @@
 # Uses Excel COM objects to try passwords from a wordlist
 # Faster than hashcat for short/weak passwords, but requires Excel installed
 #
-# ⚠️ LEGAL WARNING: Only use on files you own or have explicit authorization to test
+# ⚠️ LEGAL WARNING: Only use on files you own or have explicit authorisation to test
 # See LEGAL_WARNING.md for complete terms and conditions
 #
 # Author: Simon Jackson
@@ -44,14 +44,14 @@ try {
 
 # Initialize Excel with enhanced error handling
 try {
-    Write-Progress "Initializing Excel COM interface"
+    Write-Progress "Initialising Excel COM interface"
     $excelApp = New-Object -ComObject Excel.Application -ErrorAction Stop
     $excelApp.Visible = $false
     $excelApp.DisplayAlerts = $false
     $excelApp.ScreenUpdating = $false
     Write-Host "✅ Excel COM interface ready" -ForegroundColor Green
 } catch {
-    Write-ErrorWithContext "Failed to initialize Excel COM" $_.Exception "Ensure Excel is properly installed and accessible"
+    Write-ErrorWithContext "Failed to initialise Excel COM" $_.Exception "Ensure Excel is properly installed and accessible"
     exit 1
 }
 $excelApp = New-Object -ComObject Excel.Application

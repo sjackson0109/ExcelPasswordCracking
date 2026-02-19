@@ -3,29 +3,29 @@
 ## IMPORTANT: READ BEFORE USING THIS SOFTWARE
 
 ### Legal Compliance
-- **ONLY use on files you own** or have explicit written authorization to test
-- Unauthorized password cracking violates:
+- **ONLY use on files you own** or have explicit written authorisation to test
+- Unauthorised password cracking violates:
   - Computer Fraud and Abuse Act (US)
   - Computer Misuse Act (UK) 
   - Similar laws globally
-- Corporate users: Ensure compliance with your organization's security policies
+- Corporate users: Ensure compliance with your organisation's security policies
 
 ### Prohibited Uses
 ❌ **DO NOT USE** for:
-- Accessing files without authorization
+- Accessing files without authorisation
 - Breaking into systems you don't own
 - Circumventing security measures illegally
-- Any malicious or unauthorized purposes
+- Any malicious or unauthorised purposes
 
 ### Legitimate Use Cases
 ✅ **APPROVED USES**:
 - Recovering your own forgotten passwords
-- Security research with proper authorization
+- Security research with proper authorisation
 - Educational purposes in controlled environments
-- Authorized penetration testing with written consent
+- Authorised penetration testing with written consent
 
 ### Your Responsibilities
-1. Verify legal authorization before use
+1. Verify legal authorisation before use
 2. Document legitimate use case
 3. Comply with all applicable laws
 4. Respect intellectual property rights

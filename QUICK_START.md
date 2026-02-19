@@ -61,7 +61,7 @@ Is your file...
 ## ⚠️ Before You Start
 
 1. **Read** [LEGAL_WARNING.md](LEGAL_WARNING.md)
-2. **Ensure** you have authorization
+2. **Ensure** you have authorisation
 3. **Backup** your original files
 4. **Test** with the provided test files first
 
