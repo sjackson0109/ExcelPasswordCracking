@@ -14,7 +14,7 @@ New users should start with our [Quick Start Guide](QUICK_START.md) for a 30-sec
 |------|---------|
 | **Method 1-6.ps1** | Six different cracking approaches |
 | **Common-Functions.ps1** | Shared utilities and error handling |
-| **Performance-Optimization.ps1** | Advanced performance features |
+| **Performance-Optimisation.ps1** | Advanced performance features |
 | **Config.psd1** | Centralized configuration settings |
 | **Test-All-Methods.ps1** | Automated testing framework |
 | **CreateTestFiles.ps1** | Generate test files for validation |

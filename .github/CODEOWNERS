@@ -2,17 +2,17 @@
 # These users will be automatically requested for review when PRs are opened
 
 # Global ownership - all files require review
-* @Administrator
+* @sjackson0109
 
 # Security-sensitive files require additional review  
-LEGAL_WARNING.md @Administrator
-Method*.ps1 @Administrator
-Common-Functions.ps1 @Administrator
-Performance-Optimization.ps1 @Administrator
+LEGAL_WARNING.md @sjackson0109
+Method*.ps1 @sjackson0109
+Common-Functions.ps1 @sjackson0109
+Performance-Optimisation.ps1 @sjackson0109
 
 # Configuration and workflow files
-Config.psd1 @Administrator
-.github/ @Administrator
+Config.psd1 @sjackson0109
+.github/ @sjackson0109
 
 # Documentation
-*.md @Administrator
+*.md @sjackson0109
